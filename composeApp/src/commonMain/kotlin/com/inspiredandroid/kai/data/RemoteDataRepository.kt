@@ -1405,8 +1405,7 @@ class RemoteDataRepository(
 
     // A deliberately conservative heuristic, not a provider tokenizer. Three characters per
     // token plus 20% headroom reduces the chance of sending a request at the model's hard limit.
-    private fun contextBudgetChars(contextWindowTokens: Int): Int =
-        (contextWindowTokens.toLong() * 3L * 0.8).toInt().coerceAtLeast(0)
+    private fun contextBudgetChars(contextWindowTokens: Int): Int = (contextWindowTokens.toLong() * 3L * 0.8).toInt().coerceAtLeast(0)
 
     private fun estimateHistoryEntryChars(msg: History): Int {
         var total = msg.content.length + msg.role.name.length
